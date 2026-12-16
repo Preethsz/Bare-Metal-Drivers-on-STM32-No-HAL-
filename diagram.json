@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "author": "Uri Shaked",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-stm32-bluepill", "id": "stm32", "top": -1.36, "left": -3.63, "attrs": {} },
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": 51.82, "left": 155.92, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -32.2,
+      "left": 163.2,
+      "attrs": { "color": "green", "xray": "1" }
+    }
+  ],
+  "connections": [
+    [ "stm32:A10", "$serialMonitor:TX", "green", [] ],
+    [ "stm32:A9", "$serialMonitor:RX", "green", [] ],
+    [ "btn1:1.l", "stm32:A0", "green", [ "h0" ] ],
+    [ "stm32:B6", "imu1:SCL", "green", [ "h0" ] ],
+    [ "stm32:B7", "imu1:SDA", "green", [ "h0" ] ],
+    [ "stm32:3V3.1", "imu1:VCC", "red", [ "h0" ] ],
+    [ "btn1:2.l", "stm32:GND.2", "green", [ "h0" ] ],
+    [ "stm32:GND.3", "imu1:GND", "black", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
