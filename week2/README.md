@@ -7,6 +7,14 @@ A register-level UART driver for the STM32F103 (Blue Pill) in Wokwi, with no HAL
 - An RX interrupt (RXNEIE) feeding a 64-byte ring buffer
 - A line echo loop that reads the ring buffer and prints each typed line
 
+## Files
+- src/uart.c, src/uart.h: USART1 driver (pin and baud setup, blocking transmit and receive, printf retarget, RX interrupt service routine and vector table relocation)
+- src/ringbuf.c, src/ringbuf.h: 64-byte ring buffer filled by the ISR and read by the main code
+- src/main.c: prints a prompt, then reads the ring buffer and echoes each typed line
+- terminal.png: Wokwi Serial Monitor screenshot
+- wokwi-stm32-blue-pill.ino and diagram.json: the single-file version of the same driver that I ran in Wokwi, and its wiring
+- wokwi-project.txt: link to the Wokwi project
+
 ## Settings
 - USART1 at 9600 baud, 8N1
 - BRR = SystemCoreClock / baud = 72,000,000 / 9600 = 7500
